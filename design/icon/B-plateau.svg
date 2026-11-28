@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs>
+<linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F1EE"/><stop offset="1" stop-color="#C9C8C3"/></linearGradient>
+<linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A1B1D"/><stop offset="1" stop-color="#0B0C0D"/></linearGradient>
+<radialGradient id="key" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#FF8A3D"/><stop offset="1" stop-color="#E5531A"/></radialGradient>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-opacity="0.28"/></filter>
+<filter id="ks" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-opacity="0.35"/></filter>
+</defs>
+<rect x="100" y="100" width="824" height="824" rx="185" fill="url(#body)" filter="url(#sh)"/>
+<rect x="100" y="100" width="824" height="824" rx="185" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="3"/><rect x="190" y="232" width="644" height="560" rx="56" fill="url(#win)"/><path d="M 262 400 L 600 418 C 690 424, 730 520, 748 690" fill="none" stroke="#F4F3EF" stroke-width="58" stroke-linecap="round"/><circle cx="752" cy="690" r="50" fill="url(#key)"/><rect x="440" y="852" width="144" height="18" rx="9" fill="#9A9993"/></svg>

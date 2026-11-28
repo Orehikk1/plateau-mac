@@ -1,0 +1,66 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Plateau Bench</title>
+<style>
+:root{--body:#E6E4DF;--panel:#F2F1ED;--ink:#141516;--mute:#8A8984;--line:#CFCDC7;--orange:#FF5F1F;--disp:#0E0F10;--dot:#F2F1ED;--dotoff:#232527}
+*{box-sizing:border-box;margin:0}
+body{background:var(--body);font-family:"SF Mono",ui-monospace,Menlo,monospace;color:var(--ink);padding:28px}
+.win{width:1180px;margin:auto;background:var(--panel);border-radius:22px;padding:22px 26px 26px;box-shadow:0 20px 60px rgba(0,0,0,.12),inset 0 1px 0 #fff}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.brand{color:var(--ink);font-weight:700;letter-spacing:.2em}
+.rooms span{margin-left:22px}.rooms .on{color:var(--ink);border-bottom:2px solid var(--orange);padding-bottom:3px}
+.link{display:inline-flex;gap:6px;align-items:center}.link i{width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;margin-top:20px}
+.disp{background:var(--disp);border-radius:16px;padding:26px 30px;color:var(--dot);position:relative}
+.state{height:64px}
+.lbl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6E6F70}
+.hero{font-size:150px;font-weight:600;letter-spacing:-.04em;line-height:1;margin:18px 0 6px;font-variant-numeric:tabular-nums}
+.hero small{font-size:44px;color:#8b8c8d;margin-left:10px;letter-spacing:0}
+.row{display:flex;flex-wrap:wrap;gap:16px 26px;margin-top:14px}.row b{display:block;white-space:nowrap;font-size:23px;font-weight:500;margin-top:4px;font-variant-numeric:tabular-nums}
+.verdict{position:absolute;right:30px;top:26px;background:var(--orange);color:#111;font-weight:700;font-size:13px;letter-spacing:.14em;padding:10px 14px;border-radius:8px;transform:rotate(2deg)}
+svg.curve{width:100%;height:190px;margin-top:22px}
+.side{display:flex;flex-direction:column;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.serial{font-size:34px;font-weight:600;letter-spacing:.06em;margin-top:6px}
+.keys{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.key{aspect-ratio:1;border-radius:14px;background:linear-gradient(#FBFAF8,#E4E2DD);box-shadow:0 4px 0 #BDBBB5,0 6px 14px rgba(0,0,0,.12);display:flex;flex-direction:column;justify-content:space-between;padding:12px;font-size:11px;letter-spacing:.14em;font-weight:700}
+.key i{width:22px;height:22px;border-radius:50%;background:#2a2b2d}
+.key.go i{background:var(--orange)} .key.stop{background:linear-gradient(#2A2B2D,#121314);color:#eee;box-shadow:0 4px 0 #000,0 6px 14px rgba(0,0,0,.2)} .key.stop i{background:#eee;border-radius:4px}
+.cells{display:grid;grid-template-columns:repeat(23,1fr);gap:5px;margin-top:12px;align-items:end;height:120px}
+.cells div{background:var(--ink);border-radius:3px}
+.cells div.lo{background:var(--orange)}
+.cn{display:grid;grid-template-columns:repeat(23,1fr);gap:5px;font-size:9px;color:var(--mute);text-align:center;margin-top:6px}
+.timeline{display:flex;gap:10px;margin-top:20px;font-size:12px}
+.ev{flex:1;white-space:nowrap;border-top:2px solid var(--ink);padding-top:8px}.ev.o{border-color:var(--orange)}
+.ev em{display:block;font-style:normal;color:var(--mute);font-size:11px;margin-bottom:3px}
+</style></head><body><div class="win">
+<div class="top"><span class="brand">PLATEAU</span><span class="rooms"><span class="on">Bench</span><span>Pack</span><span>Shelf</span><span>Workshop</span></span><span class="link"><i></i>SL02 · SS01 linked</span></div>
+<div class="grid"><div>
+ <div class="disp">
+  <svg class="state" id="state"></svg>
+  <div class="verdict">72 % · ABOUT 27 KM</div>
+  <div class="hero">3.73<small>Ah</small></div>
+  <div class="row"><div><span class="lbl">Energy</span><b>258 Wh</b></div><div><span class="lbl">Time</span><b>1:51:50</b></div><div><span class="lbl">End</span><b>59.9 V</b></div><div><span class="lbl">Weakest</span><b id="weak"></b></div><div><span class="lbl">Spread</span><b>0.06 V</b></div></div>
+  <svg class="curve" id="curve" viewBox="0 0 800 190" preserveAspectRatio="none"></svg>
+ </div>
+ <div class="card" style="margin-top:20px"><span class="lbl">Cells at the end · 2.0 – 3.6 V</span><div class="cells" id="cells"></div><div class="cn" id="cn"></div></div>
+ <div class="timeline"><div class="ev"><em>03:01</em>Full · 87.1 V</div><div class="ev"><em>03:13</em>Test started · 2 A</div><div class="ev"><em>04:44</em>Plateau ends · 65.9 V</div><div class="ev o"><em>05:05</em>Cutoff 60 V · saved</div><div class="ev"><em>05:08</em>Charging · 0.6 A</div></div>
+</div>
+<div class="side">
+ <div class="card"><span class="lbl">Pack serial</span><div class="serial">— — — —</div><div style="font-size:12px;color:var(--mute);margin-top:6px">Type or scan before TEST</div></div>
+ <div class="keys"><div class="key"><i></i>CHARGE</div><div class="key go"><i></i>TEST</div><div class="key stop"><i></i>STOP</div></div>
+ <div class="card"><span class="lbl">Alerts to iPhone</span><div style="margin-top:10px;font-size:13px;line-height:1.9">● Run finished<br>● Cell under 2.0 V<br>● Cable lost<br>○ Charge stalled</div></div>
+ <div class="card"><span class="lbl">Watching</span><div style="margin-top:10px;font-size:13px;line-height:1.9">Heatsink — (shown in v2)<br>Pack 21.5 °C<br>Mac kept awake</div></div>
+</div></div></div>
+<script>
+const P=[[0.0, 76.74], [0.83, 74.92], [1.67, 74.14], [2.5, 73.88], [3.35, 73.62], [4.18, 73.62], [5.03, 73.36], [5.88, 73.36], [6.73, 73.36], [7.57, 73.36], [8.4, 73.36], [9.25, 73.11], [10.08, 73.11], [10.92, 73.11], [11.75, 72.84], [12.6, 72.84], [13.45, 72.84], [14.3, 72.59], [15.13, 72.33], [15.98, 72.33], [16.82, 72.33], [17.65, 72.33], [18.5, 72.07], [19.33, 72.07], [20.17, 72.07], [21.0, 71.81], [21.83, 71.81], [22.68, 71.55], [23.52, 71.55], [24.35, 71.55], [25.2, 71.55], [26.03, 71.29], [26.88, 71.55], [27.72, 71.29], [28.55, 71.29], [29.38, 71.29], [30.23, 71.29], [31.07, 71.29], [31.92, 71.29], [32.75, 71.29], [33.58, 71.03], [34.43, 71.03], [35.27, 71.03], [36.1, 71.03], [36.93, 71.03], [37.78, 71.03], [38.62, 71.03], [39.47, 71.03], [40.3, 71.03], [41.15, 71.03], [41.98, 70.77], [42.83, 70.77], [43.67, 70.77], [44.52, 70.77], [45.35, 70.51], [46.2, 70.51], [47.03, 70.77], [47.87, 70.51], [48.7, 70.51], [49.55, 70.51], [50.38, 70.51], [51.22, 70.51], [52.05, 70.51], [52.9, 70.25], [53.73, 70.25], [54.58, 70.25], [55.42, 70.25], [56.25, 69.99], [57.1, 69.99], [57.93, 69.99], [58.77, 69.99], [59.62, 69.99], [60.45, 69.73], [61.28, 69.73], [62.12, 69.73], [62.97, 69.73], [63.8, 69.47], [64.65, 69.47], [65.5, 69.47], [66.33, 69.47], [67.18, 69.47], [68.02, 69.21], [68.87, 69.21], [69.7, 69.21], [70.53, 68.95], [71.38, 68.95], [72.22, 68.95], [73.07, 68.69], [73.9, 68.69], [74.75, 68.69], [75.58, 68.43], [76.42, 68.43], [77.27, 68.43], [78.08, 68.17], [78.93, 68.17], [79.77, 67.91], [80.6, 67.91], [81.43, 67.91], [82.28, 67.65], [83.12, 67.39], [83.95, 67.39], [84.8, 67.39], [85.65, 67.13], [86.48, 66.87], [87.33, 66.87], [88.17, 66.87], [89.0, 66.61], [89.83, 66.61], [90.67, 66.36], [91.52, 66.1], [92.35, 66.1], [93.18, 65.84], [94.03, 65.58], [94.87, 65.58], [95.72, 65.32], [96.55, 65.06], [97.4, 65.06], [98.23, 64.8], [99.07, 64.54], [99.9, 64.28], [100.75, 64.02], [101.58, 63.76], [102.42, 63.76], [103.27, 63.5], [104.1, 63.24], [104.93, 62.98], [105.78, 62.72], [106.62, 62.46], [107.45, 62.2], [108.3, 61.94], [109.13, 61.42], [109.98, 61.16], [110.82, 60.64], [111.65, 60.12], [111.8, 59.87]], C=[2.76, 2.76, 2.78, 2.78, 2.74, 2.78, 2.78, 2.78, 2.76, 2.78, 2.78, 2.8, 2.76, 2.8, 2.78, 2.8, 2.76, 2.78, 2.78, 2.78, 2.74, 2.78, 2.78];
+// dot-matrix state word
+const F={D:["11110","10001","10001","10001","10001","10001","11110"],O:["01110","10001","10001","10001","10001","10001","01110"],N:["10001","11001","10101","10011","10001","10001","10001"],E:["11111","10000","10000","11110","10000","10000","11111"]};
+let s='',x=0;for(const ch of "DONE"){F[ch].forEach((r,ry)=>[...r].forEach((b,cx)=>{s+=`<circle cx="${x+cx*6.4+3}" cy="${ry*6.4+3}" r="2.4" fill="${b=='1'?'#FF5F1F':'#232527'}"/>`}));x+=38}
+const st=document.getElementById('state');st.setAttribute('viewBox','0 0 160 46');st.style.width='224px';st.innerHTML=s;
+// curve
+const tmax=P[P.length-1][0],vmin=58,vmax=78;const X=t=>t/tmax*800,Y=v=>190-(v-vmin)/(vmax-vmin)*190;
+let d=P.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ');
+document.getElementById('curve').innerHTML=`<line x1="0" x2="800" y1="${Y(60)}" y2="${Y(60)}" stroke="#FF5F1F" stroke-dasharray="4 6" stroke-width="1.5"/><path d="${d}" fill="none" stroke="#F2F1ED" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="${X(P[P.length-1][0])}" cy="${Y(P[P.length-1][1])}" r="7" fill="#FF5F1F"/>`;
+// cells
+const mn=Math.min(...C);document.getElementById('cells').innerHTML=C.map(v=>`<div class="${v==mn?'lo':''}" style="height:${(v-2)/1.6*100}%"></div>`).join('');
+const wi=C.map((v,i)=>v==mn?'C'+String(i+1).padStart(2,'0'):null).filter(Boolean);document.getElementById('weak').textContent=wi.join(' ')+' · '+mn.toFixed(2)+' V';document.getElementById('cn').innerHTML=C.map((v,i)=>`<span>${i+1}</span>`).join('');
+</script></body></html>

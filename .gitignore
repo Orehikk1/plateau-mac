@@ -1,0 +1,9 @@
+.build/
+*.app/
+build_tmp/
+*.log
+.DS_Store
+__pycache__/
+*.pyc
+*.dmg
+build.noindex/
